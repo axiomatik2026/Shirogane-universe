@@ -11,7 +11,7 @@ Android 8.0 ou version ultérieure. Ouvrir l’APK et autoriser l’installation
 ## Contenu
 
 - 177 dossiers : 62 personnages, 14 arcs, 36 combats, 17 mondes et lieux, 19 artefacts, 15 lois et pouvoirs, 14 factions et menaces.
-- 1 259 chapitres et bonus issus de 10 tomes, représentant 8 791 pages PDF.
+- 1 259 chapitres et bonus issus de 10 tomes, représentant 8 791 pages PDF : 1 225 entrées et 8 367 pages pour les neuf tomes principaux ; 34 entrées et 424 pages pour le tome 10 (spin-off).
 - Synthèses, relations cliquables et références par tome, chapitre et page ; la version privée ajoute les passages d’apparence, de pouvoirs et d’évolution.
 - Recherche dans les fiches et le texte intégral, lecture par page, favoris, marques de lecture, taille de texte et thèmes clair/sombre.
 - Les noms et limites des arcs sont des regroupements éditoriaux de lecture. Les résultats de combats sont indiqués uniquement lorsqu’ils sont documentés.
@@ -33,6 +33,8 @@ python3 -m pip install pymupdf
 SHIROGANE_PDF_DIR=/chemin/vers/les/pdf python3 scripts/extract.py
 python3 scripts/compile_wiki.py
 ```
+
+La compilation recalcule les statistiques du wiki depuis le catalogue et actualise également les quatre compteurs de la page d’accueil publique (`../index.html`).
 
 Les PDF doivent être nommés `Tome_1.pdf` à `Tome_9.pdf` et `Tome_10_Spin_off.pdf`. Le fichier intermédiaire `corpus.json` n’est pas publié ; les textes extraits nécessaires à l’application se trouvent dans `dist/data/`.
 
