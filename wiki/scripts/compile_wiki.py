@@ -159,6 +159,33 @@ for e in entries:
 # Link references to actual dossier IDs.
 lookup={e['name']:e['id'] for e in entries}
 for e in entries:e['links']=[{'name':n,'id':lookup[n]} for n in e.get('related',[]) if n in lookup]
-metadata={'entries':entries,'stats':{'tomes':10,'pages':8791,'chapters':len(cs),'dossiers':len(entries)},'note':'Synthèses tirées des dix PDF fournis. Les arcs sont des regroupements éditoriaux de lecture ; les noms de chapitres et les références de pages reproduisent les sources. Les variations de noms sont conservées dans les alias.'}
+catalog_text=(ROOT/'dist/data/catalog.js').read_text(encoding='utf-8')
+catalog=json.loads(catalog_text.split('window.SH_CATALOG=',1)[1].strip().rstrip(';'))
+stats={'tomes':len(catalog),'pages':sum(b['pages'] for b in catalog),'chapters':sum(len(b['chapters']) for b in catalog),'dossiers':len(entries)}
+if stats['chapters'] != len(cs):
+ raise ValueError('Le catalogue et le corpus ne contiennent pas le même nombre de chapitres.')
+metadata={'entries':entries,'stats':stats,'note':'Synthèses tirées des dix PDF fournis. Les arcs sont des regroupements éditoriaux de lecture ; les noms de chapitres et les références de pages reproduisent les sources. Les variations de noms sont conservées dans les alias.'}
 (ROOT/'dist/data/wiki.js').write_text('window.SH_WIKI='+json.dumps(metadata,ensure_ascii=False,separators=(',',':'))+';')
 print(collections.Counter(e['category'] for e in entries),len(entries))
+
+# Keep the public landing page in sync without loading spoiler-bearing wiki data there.
+homepage=ROOT.parent/'index.html'
+if homepage.exists():
+ spin_off=sum(bool(re.search(r'spin.off',b['name'],re.I)) for b in catalog)
+ main_tomes=stats['tomes']-spin_off
+ def number(n):return f'{n:,}'.replace(',',' ')
+ items=[
+  (stats['tomes'],f'Tomes · {main_tomes} + {spin_off} spin-off'),
+  (stats['chapters'],'Chapitres et bonus'),
+  (stats['pages'],'Pages PDF'),
+  (stats['dossiers'],'Dossiers du wiki'),
+ ]
+ block='<!-- BEGIN CORPUS STATS -->\n      <div class="hero-stats reveal" aria-label="Chiffres clés de l’œuvre complète">\n'
+ block+='\n'.join(f'        <div><strong>{number(value)}</strong><span>{label}</span></div>' for value,label in items)
+ block+='\n      </div>\n      <!-- END CORPUS STATS -->'
+ html=homepage.read_text(encoding='utf-8')
+ updated,count=re.subn(r'<!-- BEGIN CORPUS STATS -->.*?<!-- END CORPUS STATS -->',lambda _:block,html,flags=re.S)
+ if count!=1:
+  raise ValueError('Bloc des chiffres du corpus absent ou dupliqué dans index.html.')
+ if updated!=html:
+  homepage.write_text(updated,encoding='utf-8')
