@@ -37,4 +37,6 @@ Ajout de 15 fiches interactives, recherche, filtres, citations, anecdotes et pro
 
 ## Wiki Android des dix tomes
 
-Le [wiki Shirogane Universe](wiki/README.md) ajoute 177 dossiers, une application Android hors connexion et un index de 1 259 chapitres. Le code et les synthèses sont publiés dans `wiki/`. Le texte intégral des tomes et l’APK qui le contient restent dans la version privée fournie à l’auteur.
+Le [wiki Shirogane Universe](wiki/README.md) ajoute 177 dossiers, une application Android hors connexion et un index de 1 259 chapitres et bonus (1 225 pour les neuf tomes principaux et 34 pour le tome spin-off), soit 8 791 pages PDF (8 367 + 424). Le code et les synthèses sont publiés dans `wiki/`. Le texte intégral des tomes et l’APK qui le contient restent dans la version privée fournie à l’auteur.
+
+Les compteurs publics portent sur les dix tomes et sont actualisés à chaque exécution de `wiki/scripts/compile_wiki.py` après extraction des PDF. Les 26 Souffles restent le découpage des paliers de lecture du site, distinct du décompte des tomes.
